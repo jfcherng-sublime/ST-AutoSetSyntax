@@ -40,7 +40,7 @@ def find_constraint(obj: Any) -> type[AbstractConstraint] | None:
 
 @clearable_lru_cache()
 def get_constraints() -> tuple[type[AbstractConstraint], ...]:
-    implementations = list_all_subclasses(AbstractConstraint, skip_abstract=True)  # type: ignore[type-abstract]
+    implementations = list_all_subclasses(AbstractConstraint, skip_abstract=True)
     return tuple(sorted(implementations, key=lambda cls: cls.name()))
 
 
@@ -152,7 +152,7 @@ class AbstractConstraint(NamedImplementation):
             args = map(normalizer, args)
         return tuple(args)
 
-    _COMPARATORS: Final[ClassVar[dict[str, Callable[[Any, Any], bool]]]] = {
+    _COMPARATORS: Final[dict[str, Callable[[Any, Any], bool]]] = {
         "<": operator.lt,
         "lt": operator.lt,
         "<=": operator.le,

@@ -9,6 +9,7 @@ from itertools import chain
 from pathlib import Path
 from re import Pattern
 from typing import Any
+from typing import overload
 
 import sublime
 from more_itertools import always_iterable
@@ -26,7 +27,11 @@ def camel_to_snake(s: str) -> str:
     return "".join(f"_{c}" if c.isupper() else c for c in s).strip("_").lower()
 
 
-def ensure_trailing_newline[T: (str, bytes)](content: T) -> T:
+@overload
+def ensure_trailing_newline(content: str) -> str: ...
+@overload
+def ensure_trailing_newline(content: bytes) -> bytes: ...
+def ensure_trailing_newline(content: str | bytes) -> str | bytes:
     """Ensures that the content ends with a newline."""
     match content:
         case str():
@@ -160,7 +165,7 @@ def _find_syntaxes(
     include_plaintext: bool,
 ) -> tuple[sublime.Syntax, ...]:
     # a falsy "like" ("" or None from settings) matches nothing rather than everything.
-    # The annotation is load-bearing: mypy can't solve `drop_falsy`'s `Iterable[T | None]`
+    # The annotation is load-bearing: type checkers can't solve `drop_falsy`'s `Iterable[T | None]`
     # against a union this wide and falls back to `object`, which then poisons the `map()`
     # and `filter()` below. Don't collapse this back into a walrus -- it can't be annotated.
     valid_likes: tuple[SyntaxLike, ...] = tuple(drop_falsy(likes))

@@ -94,7 +94,7 @@ def assign_syntax_to_view(
         if syntax == (syntax_old := view_.syntax() or NULL_SYNTAX):
             # use lambda for lazy evaluation: stringify is skipped if logging is off
             Logger.log(
-                lambda d=details, s=syntax, v=view_: (  # type: ignore[misc]
+                lambda d=details, s=syntax, v=view_: (
                     f'💯 Remain {stringify(v)} syntax "{get_syntax_name(s)}"'
                     f" because {stringify({**d, 'reason': f'[ALREADY] {d["reason"]}'})}"
                 ),
@@ -105,7 +105,7 @@ def assign_syntax_to_view(
         view_.assign_syntax(syntax)
         view_.settings().set(VIEW_KEY_IS_ASSIGNED, True)
         Logger.log(
-            lambda d=details, s=syntax, so=syntax_old, v=view_: (  # type: ignore[misc]
+            lambda d=details, s=syntax, so=syntax_old, v=view_: (
                 f"✔ Change {stringify(v)} syntax"
                 f' from "{get_syntax_name(so)}" to "{get_syntax_name(s)}"'
                 f" because {stringify(d)}"

@@ -28,7 +28,7 @@ def find_match(obj: Any) -> type[AbstractMatch] | None:
 
 @clearable_lru_cache()
 def get_matches() -> tuple[type[AbstractMatch], ...]:
-    implementations = list_all_subclasses(AbstractMatch, skip_abstract=True)  # type: ignore[type-abstract]
+    implementations = list_all_subclasses(AbstractMatch, skip_abstract=True)
     return tuple(sorted(implementations, key=lambda cls: cls.name()))
 
 

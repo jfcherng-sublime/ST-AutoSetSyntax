@@ -221,9 +221,9 @@ class WindowKeyedDict[VT](UserDict[WindowIdAble, VT]):
         key = self._to_window_id(key)
         return self.data[key]
 
-    def __setitem__(self, key: WindowIdAble, value: VT) -> None:
+    def __setitem__(self, key: WindowIdAble, item: VT) -> None:
         key = self._to_window_id(key)
-        self.data[key] = value
+        self.data[key] = item
 
     @overload
     def get(self, key: WindowIdAble, default: None = None) -> VT | None: ...

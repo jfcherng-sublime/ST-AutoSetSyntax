@@ -1,9 +1,10 @@
 from collections.abc import Callable
+from functools import _lru_cache_wrapper
 from functools import lru_cache
 from typing import Any
 from typing import cast
 
-_cached_functions: set[Callable] = set()
+_cached_functions: set[_lru_cache_wrapper[Any]] = set()
 _clearers: list[Callable[[], object]] = []
 
 
@@ -25,4 +26,4 @@ def clear_all_cached_functions() -> None:
     for clear in _clearers:
         clear()
     for func in _cached_functions:
-        func.cache_clear()  # type: ignore[attr-defined]
+        func.cache_clear()

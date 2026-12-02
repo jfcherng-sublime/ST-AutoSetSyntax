@@ -16,7 +16,7 @@ Dependencies are managed with `uv`. Use the Makefile targets:
 
 ```bash
 make install-dev    # install dev dependencies
-make ci-check       # run mypy + ruff lint + ruff format checks (read-only)
+make ci-check       # run ty + ruff lint + ruff format checks (read-only)
 make ci-fix         # auto-fix ruff lint and format issues
 make ci-fix-unsafe  # same but with ruff --unsafe-fixes
 make ci-test        # run the pytest suite
@@ -25,7 +25,7 @@ make ci-test        # run the pytest suite
 Individual tools:
 
 ```bash
-uv run --dev mypy -p plugin          # type-check the plugin package
+uv run --dev ty check                # type-check the plugin package
 uv run --dev ruff check --diff .     # lint
 uv run --dev ruff format --diff .    # format check
 ```
@@ -42,7 +42,7 @@ make ci-test-cov      # runs pytest with coverage reporting
 - **Line length**: 120 characters
 - **Ruff**: runs in `preview = true` mode; selected rules: `B, C4, E, F, FURB, I, PERF, PIE, RET, RUF, SIM, UP, W`
 - **Indentation**: 4 spaces for `.py`, `.json`, and most `.sublime-*` config files (`sublime-commands`, `sublime-keymap`, `sublime-menu`, `sublime-mousemap`, `sublime-settings`, `.tmPreferences`); 2 spaces for `.md`, `.toml`, `.sublime-syntax`, `sublime-package.json`; tabs for `Makefile`
-- `_vendor/`, `typings/`, `stubs/`, `tests/files/`, and `branch-*` directories are excluded from ruff and mypy
+- `_vendor/`, `typings/`, `stubs/`, `tests/files/`, and `branch-*` directories are excluded from ruff and ty
 
 ## Git Conventions
 
@@ -100,7 +100,7 @@ Magika (Google's deep-learning file type detector) is an optional dependency dow
 
 ### Vendored Dependencies
 
-`plugin/_vendor/` contains vendored Python packages (managed via `vendorize.toml`). Ignored by mypy and ruff.
+`plugin/_vendor/` contains vendored Python packages (managed via `vendorize.toml`). Ignored by ty and ruff.
 
 ## Approach
 
